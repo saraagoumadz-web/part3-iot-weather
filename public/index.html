@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoT Weather Monitoring</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>IoT Weather Monitoring</h1>
+    <p class="subtitle">Temperature and humidity collected from Open-Meteo (Algiers)</p>
+
+    <section class="card current">
+      <h2>Current reading</h2>
+      <div class="values">
+        <div class="value"><span id="temp">--</span><small>°C</small><label>Temperature</label></div>
+        <div class="value"><span id="hum">--</span><small>%</small><label>Humidity</label></div>
+      </div>
+      <p id="currentTime" class="time">No reading yet</p>
+      <button id="fetchBtn">Fetch Now</button>
+      <p id="message"></p>
+    </section>
+
+    <section class="card">
+      <h2>Last 24 hours</h2>
+      <table>
+        <thead><tr><th>Date and time</th><th>Temperature (°C)</th><th>Humidity (%)</th></tr></thead>
+        <tbody id="last24Body"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>All stored readings</h2>
+      <table>
+        <thead><tr><th>Date and time</th><th>Temperature (°C)</th><th>Humidity (%)</th><th>Action</th></tr></thead>
+        <tbody id="allBody"></tbody>
+      </table>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: #e8f1fb; margin: 0; color: #1d2b3a; }
+.container { max-width: 900px; margin: 30px auto; padding: 0 16px; }
+h1 { text-align: center; margin-bottom: 4px; color: #17436e; }
+.subtitle { text-align: center; margin-top: 0; color: #55708c; }
+.card { background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+.card h2 { margin-top: 0; font-size: 18px; }
+.current { text-align: center; }
+.values { display: flex; justify-content: center; gap: 60px; margin: 10px 0; }
+.value span { font-size: 48px; font-weight: bold; color: #17436e; }
+.value small { font-size: 20px; margin-left: 4px; }
+.value label { display: block; color: #55708c; margin-top: 4px; }
+.time { color: #55708c; }
+button { padding: 10px 20px; border: none; border-radius: 6px; background: #2a7de1; color: #fff; font-size: 15px; cursor: pointer; }
+button:hover { opacity: .9; }
+button:disabled { background: #9bb8d8; cursor: wait; }
+button.delete { background: #d9423a; padding: 6px 12px; font-size: 13px; }
+#message { font-weight: bold; min-height: 20px; }
+#message.ok { color: #1c8c4a; }
+#message.error { color: #d9423a; }
+table { width: 100%; border-collapse: collapse; }
+th { background: #17436e; color: #fff; text-align: left; padding: 10px; }
+td { padding: 8px 10px; border-bottom: 1px solid #eee; }
+.empty { text-align: center; color: #888; }
+@media (max-width: 600px) { .values { gap: 24px; } .value span { font-size: 36px; } }
