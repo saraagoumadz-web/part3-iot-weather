@@ -1,27 +1,45 @@
-async function handleFetchNow() {
-  fetchBtn.disabled = true;
-  statusEl.style.color = '#555555';
-  statusEl.textContent = 'Fetching...';
+const express = require('express');
+const router = express.Router();
+const Reading = require('../models/Reading');
+const fetchWeather = require('../utils/fetchWeather');
 
+router.post('/fetch-now', async (req, res) => {
   try {
-    const res = await fetch('/api/readings/fetch-now', { method: 'POST' });
-    const data = await res.json();
+    const weather = await fetchWeather();
 
-    if (data.cached) {
-      statusEl.style.color = '#555555';
-      statusEl.textContent = data.message || 'Last stored reading (API rate-limited)';
-    } else {
-      statusEl.style.color = 'green';
-      statusEl.textContent = data.message || 'New reading stored';
-    }
+    const reading = await Reading.create({
+      temperature: weather.temperature,
+      humidity: weather.humidity,
+      measuredAt: weather.measuredAt || new Date(),
+    });
 
-    if (typeof loadReadings === 'function') {
-      await loadReadings();
-    }
+    return res.status(200).json({
+      message: 'New reading stored',
+      cached: false,
+      reading,
+    });
   } catch (err) {
-    statusEl.style.color = '#555555';
-    statusEl.textContent = 'Last stored reading (API rate-limited)';
-  } finally {
-    fetchBtn.disabled = false;
+    console.error('fetch-now fallback triggered:', err.message);
+
+    try {
+      const lastReading = await Reading.findOne().sort({ measuredAt: -1, createdAt: -1 });
+
+      return res.status(200).json({
+        message: lastReading
+          ? 'Last stored reading (API rate-limited)'
+          : 'External API unavailable; no stored reading yet',
+        cached: true,
+        reading: lastReading || null,
+      });
+    } catch (dbErr) {
+      console.error('MongoDB fallback error:', dbErr.message);
+      return res.status(200).json({
+        message: 'Temporary fallback response',
+        cached: true,
+        reading: null,
+      });
+    }
   }
-}
+});
+
+module.exports = router;
