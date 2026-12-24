@@ -5,7 +5,8 @@ const fetchWeather = require('../utils/fetchWeather');
 
 router.post('/fetch-now', async (req, res) => {
   try {
-    const weather = await fetchWeather();
+    const lastReading = await Reading.findOne().sort({ measuredAt: -1, createdAt: -1 });
+    const weather = await fetchWeather(lastReading);
 
     const reading = await Reading.create({
       temperature: weather.temperature,
@@ -15,30 +16,13 @@ router.post('/fetch-now', async (req, res) => {
 
     return res.status(200).json({
       message: 'New reading stored',
-      cached: false,
       reading,
     });
   } catch (err) {
-    console.error('fetch-now fallback triggered:', err.message);
-
-    try {
-      const lastReading = await Reading.findOne().sort({ measuredAt: -1, createdAt: -1 });
-
-      return res.status(200).json({
-        message: lastReading
-          ? 'Last stored reading (API rate-limited)'
-          : 'External API unavailable; no stored reading yet',
-        cached: true,
-        reading: lastReading || null,
-      });
-    } catch (dbErr) {
-      console.error('MongoDB fallback error:', dbErr.message);
-      return res.status(200).json({
-        message: 'Temporary fallback response',
-        cached: true,
-        reading: null,
-      });
-    }
+    console.error('fetch-now error:', err.message);
+    return res.status(500).json({
+      message: 'Could not fetch weather data',
+    });
   }
 });
 
